@@ -37,7 +37,7 @@ This is the source code for my personal portfolio at [borcarazvan.tech](https://
 
 ## Featured Projects
 
-- **[Inventory Manager](https://github.com/RazvanAndrei2005/inventory-manager)**: Spring Boot inventory management application, backed by PostgreSQL (in progress).
+- **[Inventory Manager](https://github.com/RazvanAndrei2005/inventory-manager)** ([Live App](https://inventorymanager-livid.vercel.app) · [API Health](https://inventory-manager-cyfw.onrender.com/api/health)): full-stack inventory, order fulfillment, and analytics platform built with Spring Boot 4 (Java 25), Next.js 16, and Neon PostgreSQL 16.
 - **[Smart Pet Feeder](https://github.com/RazvanAndrei2005/Smart-Pet-Feeder)**: automatic pet feeder written in async Rust on a Raspberry Pi Pico 2 W.
 
 ## Getting Started

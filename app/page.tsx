@@ -20,19 +20,34 @@ const languages = [
   ["English", "C1 · Cambridge"],
 ];
 
-const featured = [
+type FeaturedProject = {
+  tag: string;
+  status: string;
+  title: string;
+  text: string;
+  points: string[];
+  stack: string[];
+  repo: string;
+  live?: string;
+  api?: string;
+  visual: string;
+};
+
+const featured: FeaturedProject[] = [
   {
-    tag: "BACKEND / API",
-    status: "IN PROGRESS",
+    tag: "FULL-STACK / CLOUD",
+    status: "LIVE",
     title: "Inventory Manager",
-    text: "A REST API for managing inventory, with JWT-secured endpoints. Still in development, now running on a local PostgreSQL database.",
+    text: "A full-stack inventory, order fulfillment, and analytics platform built with Spring Boot 4 and Next.js 16, deployed across Vercel, Render, and Neon PostgreSQL.",
     points: [
-      "Authentication and authorization with Spring Security + JWT",
-      "Persistence with Spring Data JPA / Hibernate",
-      "Request validation with Jakarta Bean Validation",
-      "Interactive API docs with OpenAPI 3 (Swagger UI)",
+      "Rotating SHA-256 refresh tokens, in-memory JWTs with logout revocation, and RBAC",
+      "Optimistic-locked order workflow with CSV reports and OpenPDF invoices",
+      "Event-driven low-stock email & webhook alerts plus S3 / PostgreSQL product images",
+      "Interactive analytics dashboard backed by Flyway, Testcontainers, and Playwright E2E",
     ],
-    stack: ["Java 23", "Spring Boot 4.1.1", "PostgreSQL", "Maven"],
+    stack: ["Java 25", "Spring Boot 4.1.1", "Next.js 16", "TypeScript", "PostgreSQL 16", "Docker", "Playwright"],
+    live: "https://inventorymanager-livid.vercel.app",
+    api: "https://inventory-manager-cyfw.onrender.com/api/health",
     repo: `${L.github}/inventory-manager`,
     visual: "api",
   },
@@ -161,16 +176,16 @@ function Visual({ kind }: { kind: string }) {
         <div className="w-full max-w-sm overflow-hidden rounded-2xl bg-burgundy font-mono text-cream shadow-[0_12px_30px_rgba(121,13,22,0.25)]">
           <div className="flex items-center justify-between border-b border-cream/20 px-4 py-3">
             <span className="flex gap-1.5">{[0, 1, 2].map((i) => <span key={i} className="block h-1.5 w-1.5 rounded-full bg-dusty" />)}</span>
-            <span className="text-[10px] tracking-wide">swagger-ui</span>
+            <span className="text-[10px] tracking-wide">vercel · render · neon</span>
           </div>
           <div className="space-y-3 p-4">
             <div className="flex items-center gap-2 text-sm">
-              <span className="rounded bg-cream px-2 py-0.5 text-[10px] font-bold text-burgundy">GET</span>
-              <span>/api/inventory</span>
+              <span className="rounded bg-cream px-2 py-0.5 text-[10px] font-bold text-burgundy">POST</span>
+              <span>/api/orders</span>
             </div>
             <p className="text-[11px] text-cream/70">Authorization: Bearer ••••••••</p>
             <div className="flex items-center justify-between rounded-lg border border-sand/60 px-3 py-2 text-[11px]">
-              <span>200 OK</span>
+              <span>201 Created</span>
               <span className="text-cream/70">application/json</span>
             </div>
           </div>
@@ -429,8 +444,14 @@ export default function Home() {
                   <div className="flex flex-wrap gap-2">
                     {p.stack.map((t) => <Pill key={t}>{t}</Pill>)}
                   </div>
-                  <div className="mt-auto pt-2">
-                    <a href={p.repo} target="_blank" rel="noreferrer" className={`${fill} h-10 px-5 text-xs`}>GITHUB ↗</a>
+                  <div className="mt-auto flex flex-wrap gap-2.5 pt-2">
+                    {p.live && (
+                      <a href={p.live} target="_blank" rel="noreferrer" className={`${fill} h-10 px-5 text-xs`}>LIVE APP ↗</a>
+                    )}
+                    <a href={p.repo} target="_blank" rel="noreferrer" className={`${p.live ? line : fill} h-10 px-5 text-xs`}>GITHUB ↗</a>
+                    {p.api && (
+                      <a href={p.api} target="_blank" rel="noreferrer" className={`${line} h-10 px-4 text-xs`}>API HEALTH ↗</a>
+                    )}
                   </div>
                 </div>
               </article>
