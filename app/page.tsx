@@ -84,6 +84,7 @@ const journey = [
   ["JULY 2024 — SEPTEMBER 2026", "Freelance Video Editor", "Remote", "Produced video content independently for clients, meeting tight deadlines."],
 ];
 const volunteering = [
+  ["VOLUNTEER", "12th CASSINI Hackathon Romania", "Supported competing teams at the EU Space for Peace and Resilience hackathon (Nov 2026)."],
   ["ACTIVE MEMBER", "Google Developer Group (GDG Europe)", "Took part in workshops and hackathons."],
   ["TRAINEE", "Robotics Club ‘Roboforges’", ""],
   ["MEMBER", "Faculty of Engineering Students Association", ""],
