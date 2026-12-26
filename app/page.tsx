@@ -1,4 +1,5 @@
 import HeroAvatar from "../components/HeroAvatar";
+import CertificationsSection, { type CertificateItem } from "../components/CertificationsSection";
 
 const L = {
   github: "https://github.com/RazvanAndrei2005",
@@ -95,13 +96,46 @@ const skills = [
   ["DATABASES & TOOLS", ["MySQL", "PostgreSQL", "MongoDB", "Git", "GitHub", "VS Code", "KiCAD", "MATLAB", "Linux", "Windows"]],
   ["SOFT SKILLS", ["Communication", "Teamwork", "Adaptability", "Problem solving", "Time management", "Critical thinking"]],
 ] as const;
-const certs = [
-  ["Microsoft Azure Fundamentals", ""],
-  ["IC3 Global Standard 5", ""],
-  ["Backend Developer Bootcamp", "CodersLab & Trendyol Tech"],
-  ["Cambridge English Certificate", "Level C1"],
-  ["NVIDIA Certificates", "RAG Agents, Industrial Inspection"],
-  ["Certificate of Volunteering", "Google Developer Group"],
+const certs: CertificateItem[] = [
+  {
+    title: "Microsoft Azure Fundamentals",
+    sub: "Microsoft Certified · June 2022",
+    images: [{ src: "/certificates/azure.jpg", label: "Microsoft Azure Fundamentals" }],
+  },
+  {
+    title: "IC3 Global Standard 5",
+    sub: "Certiport · February 2023",
+    images: [{ src: "/certificates/ic3.jpg", label: "IC3 Digital Literacy Certification" }],
+  },
+  {
+    title: "Backend Developer Bootcamp",
+    sub: "CodersLab & Trendyol Tech · May 2025",
+    images: [{ src: "/certificates/trendyol.jpg", label: "CodersLab & Trendyol Tech" }],
+  },
+  {
+    title: "Cambridge English Certificate",
+    sub: "Level C1 · June 2023",
+    images: [{ src: "/certificates/cambridge.png", label: "Certificate in Advanced English (C1)" }],
+  },
+  {
+    title: "NVIDIA Certificates",
+    sub: "RAG Agents, Industrial Inspection, Data Parallelism",
+    images: [
+      { src: "/certificates/nvidia2.jpg", label: "Building RAG Agents with LLMs" },
+      { src: "/certificates/nvidia1.jpg", label: "Computer Vision for Industrial Inspection" },
+      { src: "/certificates/nvidia3.jpg", label: "Data Parallelism: Multiple GPUs" },
+    ],
+  },
+  {
+    title: "Certificate of Volunteering",
+    sub: "Google Developer Group · 2024/2025",
+    images: [{ src: "/certificates/gdg.jpg", label: "GDG Politehnica Bucharest" }],
+  },
+  {
+    title: "Certificate of Appreciation",
+    sub: "12th CASSINI Hackathon Romania · Nov 2026",
+    images: [{ src: "/certificates/cassini.jpg", label: "12th CASSINI Hackathon Romania" }],
+  },
 ];
 
 const Svg = ({ children }: { children: React.ReactNode }) => (
@@ -403,17 +437,7 @@ export default function Home() {
 
         <div className="flex flex-col gap-8">
           <h3 className={h3}>CERTIFICATIONS</h3>
-          <div className="grid gap-4 sm:grid-cols-2">
-            {certs.map(([title, sub]) => (
-              <div key={title} className="flex items-center gap-4 rounded-3xl bg-cream px-5 py-4 ring-1 ring-sand sm:px-6">
-                <span className="flex size-6 shrink-0 items-center justify-center rounded-full border border-burgundy/40 text-xs text-burgundy">✓</span>
-                <div className="flex flex-col">
-                  <span className="text-base text-burgundy">{title}</span>
-                  {sub && <span className="text-sm font-light">{sub}</span>}
-                </div>
-              </div>
-            ))}
-          </div>
+          <CertificationsSection certs={certs} />
         </div>
       </section>
 
